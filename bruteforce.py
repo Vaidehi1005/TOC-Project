@@ -1,22 +1,20 @@
 import time
+import itertools
 
-def run_bruteforce():
-    sizes = [5, 10, 20]
-    results = []
+def brute_force_search(arr, target):
+    for perm in itertools.permutations(arr):
+        for i in range(len(perm)):
+            if perm[i] == target:
+                return i
+    return -1
 
-    for n in sizes:
-        arr = list(range(1, n+1))
-        target = n
+# Warning: very slow for large inputs
+arr = [1, 2, 3, 4]
+target = 4
 
-        steps = 0
-        start = time.time()
+start = time.time()
+result = brute_force_search(arr, target)
+end = time.time()
 
-        for i in range(len(arr)):
-            steps += 1
-            if arr[i] == target:
-                pass  # still checks all
-
-        end = time.time()
-        results.append((n, steps, end - start))
-
-    return results
+print("Index:", result)
+print("Time:", end - start)

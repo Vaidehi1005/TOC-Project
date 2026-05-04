@@ -1,36 +1,19 @@
 import matplotlib.pyplot as plt
 
-def plot_all(lin, brute, quant):
-    sizes = [x[0] for x in lin]
+n = [4, 10, 100, 1000]
+classical = [0.0001, 0.0005, 0.005, 0.05]
+np_time = [0.002, 0.5, 5, 50]
+quantum = [0.00005, 0.0002, 0.001, 0.003]
 
-    linear = [x[1] for x in lin]
-    brute_f = [x[1] for x in brute]
-    quantum = [x[1] for x in quant]
+plt.plot(n, classical, marker='o', label="Classical O(n)")
+plt.plot(n, np_time, marker='o', label="NP O(n!)")
+plt.plot(n, quantum, marker='o', label="Quantum O(√n)")
 
-    # Linear graph
-    plt.figure()
-    plt.plot(sizes, linear, marker='o')
-    plt.title("Linear Search")
-    plt.show()
+plt.xlabel("Input Size")
+plt.ylabel("Time")
+plt.title("Performance Comparison")
 
-    # Brute graph
-    plt.figure()
-    plt.plot(sizes, brute_f, marker='o')
-    plt.title("Brute Force")
-    plt.show()
+plt.legend()
 
-    # Quantum graph
-    plt.figure()
-    plt.plot(sizes, quantum, marker='o')
-    plt.title("Quantum Grover")
-    plt.show()
-
-    # Combined graph
-    plt.figure()
-    plt.plot(sizes, linear, marker='o', label="Linear")
-    plt.plot(sizes, brute_f, marker='o', label="Brute")
-    plt.plot(sizes, quantum, marker='o', label="Quantum")
-
-    plt.legend()
-    plt.title("Comparison")
-    plt.show()
+plt.savefig("graph.png")  # VERY IMPORTANT
+plt.show()

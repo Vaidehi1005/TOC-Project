@@ -1,22 +1,18 @@
 import time
 
-def run_linear():
-    sizes = [5, 10, 20]
-    results = []
+def linear_search(arr, target):
+    for i in range(len(arr)):
+        if arr[i] == target:
+            return i
+    return -1
 
-    for n in sizes:
-        arr = list(range(1, n+1))
-        target = n
+# Test
+arr = list(range(1000))
+target = 999
 
-        steps = 0
-        start = time.time()
+start = time.time()
+result = linear_search(arr, target)
+end = time.time()
 
-        for i in range(len(arr)):
-            steps += 1
-            if arr[i] == target:
-                break
-
-        end = time.time()
-        results.append((n, steps, end - start))
-
-    return results
+print("Index:", result)
+print("Time:", end - start)

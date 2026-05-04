@@ -1,11 +1,33 @@
+import random
+import time
 import math
 
-def run_quantum():
-    sizes = [5, 10, 20]
-    results = []
+def quantum_search_simulation(arr, target):
+    n = len(arr)
+    steps = int(math.sqrt(n))
 
-    for n in sizes:
-        steps = int(math.sqrt(n))  # Grover logic
-        results.append((n, steps))
+    start = time.time()
 
-    return results
+    # quantum-like search
+    for _ in range(steps):
+        index = random.randint(0, n - 1)
+        if arr[index] == target:
+            end = time.time()
+            return index, end - start
+
+    # fallback (ensures result)
+    for i in range(n):
+        if arr[i] == target:
+            end = time.time()
+            return i, end - start
+
+    return -1, time.time() - start
+
+
+arr = list(range(1000))
+target = 999
+
+index, time_taken = quantum_search_simulation(arr, target)
+
+print("Quantum Simulated Index:", index)
+print("Quantum Simulated Time:", time_taken)
